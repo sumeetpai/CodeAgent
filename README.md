@@ -52,35 +52,36 @@ Follow these steps to get the agent running on your local machine.
 ```bash
 git clone https://github.com/your-username/CodeAgent.git
 cd CodeAgent
-2. Install Dependencies with uv
+```
+### 2. Install Dependencies with uv
 Make sure you have uv installed.
 
-bash
-Copy code
+```bash
 # Install dependencies
 uv sync
-3. Set Up Environment Variables
+```
+### 3. Set Up Environment Variables
 Create a file named .env in the root of the project directory and add your Gemini API key:
 
-env
-Copy code
+```bash
 GEMINI_API_KEY="YOUR_API_KEY_HERE"
-▶️ How to Use
+```
+## ▶️ How to Use
 Run the agent from the command line, providing a prompt as an argument. The prompt should be enclosed in quotes.
 
-Standard Mode
+### Standard Mode
 The agent will print the function calls it makes and the final result.
 
-bash
-Copy code
+```bash
 uv run main.py "Please list all the files in the current directory and then read the contents of the main python file."
-Verbose Mode
+```
+### Verbose Mode
 For a more detailed output, including the model's thinking process and token counts, use the --verbose flag.
 
-bash
-Copy code
+```bash
 uv run main.py "Refactor the calculator.py script to include a function for multiplication." --verbose
-🔬 Core Components Explained
+```
+## 🔬 Core Components Explained
 main.py: The entry point and main orchestration loop. It manages the conversation state with the Gemini model.
 
 call_function.py: A secure dispatcher that maps the model's function calls to the actual Python functions and enforces the sandbox.
@@ -97,7 +98,7 @@ run_python_file.py: Executes a Python script using a subprocess.
 
 Calculator/: The sandboxed working directory. The agent can only read, write, and execute files within this folder.
 
-🌟 Future Improvements
+## 🌟 Future Improvements
 Add More Tools: Extend the agent's capabilities with new functions like running shell commands, fetching web pages, or interacting with APIs.
 
 Interactive Chat Mode: Convert the single-prompt execution into an interactive chat session to allow for follow-up questions.
@@ -106,5 +107,5 @@ State Management: Implement a more robust way to manage state between prompts, a
 
 Enhanced Error Handling: Improve feedback when a function fails, so the model has more context to self-correct.
 
-📄 License
+## 📄 License
 This project is licensed under the MIT License. See the LICENSE file for details.
